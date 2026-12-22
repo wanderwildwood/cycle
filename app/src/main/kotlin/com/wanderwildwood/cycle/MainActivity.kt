@@ -9,8 +9,18 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalCursorBlinkEnabled
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -68,7 +78,19 @@ class MainActivity : ComponentActivity() {
             // A blinking cursor is a repaint twice a second on an e-ink panel, for nothing.
             CompositionLocalProvider(LocalCursorBlinkEnabled provides false) {
                 CycleTheme {
-                    App()
+                    // From Android 15 the page is drawn under the status and navigation bars, so
+                    // every screen is kept clear of them here, over a white that runs to the edges.
+                    // Before that the system keeps the bars clear itself and this adds nothing. The
+                    // keyboard is left to the day screen, whose imePadding counts only what this has
+                    // not already taken.
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .background(Color.White)
+                            .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)),
+                    ) {
+                        App()
+                    }
                 }
             }
         }
