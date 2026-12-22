@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -49,10 +51,13 @@ fun FirstRunNotice(onOk: () -> Unit) {
             modifier = Modifier.semantics { heading() },
         )
         Spacer(Modifier.height(4.dp))
+        // The words scroll and the button stays: in a wide or large phone font they are taller than
+        // the screen, and this page has no other way out.
         TextMMD(
             text = stringResource(R.string.about_medical_body),
             style = MaterialTheme.typography.bodySmall,
             fontWeight = FontWeight.Normal,
+            modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
         )
         Spacer(Modifier.height(14.dp))
         HouseButton(
