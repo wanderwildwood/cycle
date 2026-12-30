@@ -1,6 +1,6 @@
 # Cycle — Privacy Policy
 
-Last reviewed 17 November 2026.
+Last updated 29 December 2026.
 
 ## The short version
 
@@ -31,6 +31,16 @@ Similar laws elsewhere, such as the CCPA in California, give you the right to kn
 
 Since Cycle keeps what it stores only on your phone, you can exercise most of these rights yourself: edit or clear a day in the app, save a copy with Back up, clear the app's data in Android's settings, or uninstall the app, which deletes all of it. For anything you cannot do yourself, write to the address above.
 <!-- /shared-about privacy section -->
+
+<!-- shared-about legal section -->
+## How long data is kept
+
+What the app keeps on this phone stays until you delete it, clear the app's data in Android's settings or uninstall the app. Anything saved, shared or synced outside the app stays there until it is removed there.
+
+## Dark mode
+
+When Home, the author's launcher, is on the phone, the app follows its dark mode switch. It asks Home only whether dark mode is on, and the answer stays on the phone.
+<!-- /shared-about legal section -->
 
 ## What the app stores, and where
 
