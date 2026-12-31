@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What shows under the icon. Changing this is a one-line change; the applicationId is not. -->
+    <string name="app_name">Cycle</string>
+
+    <!-- ============================================================ -->
+    <!-- Today screen -->
+
+    <!-- The main button. "Undo" unmarks today only; it does not end the period -->
+    <string name="today_undo">Rückgängig</string>
+    <!-- The main button mid-period: confirm that today is a bleeding day -->
+    <string name="today_bleeding_today">Heute Blutung</string>
+    <!-- The main button otherwise: mark today as the first day of a period -->
+    <string name="today_period_started">Periode begonnen</string>
+    <!-- Opens the calendar (noun as a button) -->
+    <string name="today_calendar">Kalender</string>
+    <!-- Opens the system share sheet to send a one-line summary -->
+    <string name="today_send_to">Senden an…</string>
+    <string name="today_import_history">Verlauf importieren</string>
+    <!-- Opens the save dialog for a backup file (verb) -->
+    <string name="today_back_up">Als Klartext sichern…</string>
+    <string name="today_back_up_note">Nicht verschlüsselt: der ganze Verlauf, lesbar für jeden und jede App, die die Datei öffnen kann.</string>
+    <!-- The quiet line near the foot: %1$s and %2$s are lengths such as "29 days" or "27–31 days" -->
+    <string name="today_cycle_and_period">Zyklus %1$s · Periode %2$s</string>
+    <!-- A length that did not vary; %1$d is the number of days -->
+    <plurals name="today_span_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <!-- A length as a range, e.g. 27–31 days -->
+    <string name="today_span_range_days">%1$d–%2$d Tage</string>
+
+    <!-- The big count and the line under it -->
+    <!-- %1$d is the day of the current period, e.g. "Day 3" over "of your period" -->
+    <string name="today_day_n">Tag %1$d</string>
+    <string name="today_of_your_period">deiner Periode</string>
+    <!-- Under "Day N" when today has not been confirmed as a bleeding day -->
+    <string name="today_not_recorded_yet">noch nicht erfasst</string>
+    <string name="today_no_history">Noch kein Verlauf</string>
+    <string name="today_mark_a_day">Markiere einen Tag, um zu beginnen</string>
+    <!-- The count: days until the next period, or days past the expected date -->
+    <plurals name="today_days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+    <!-- Under "N days": the period is N days away -->
+    <string name="today_until_your_period">bis zu deiner Periode</string>
+    <!-- Big count when the period is expected tomorrow -->
+    <string name="today_tomorrow">Morgen</string>
+    <!-- Big count when the period is expected today -->
+    <string name="today_today">Heute</string>
+    <!-- Under "Tomorrow" or "Today" -->
+    <string name="today_period_expected">deine Periode wird erwartet</string>
+    <!-- Under "N days" once the expected date has passed; deliberately not "late" -->
+    <string name="today_later_than_expected">später als erwartet</string>
+
+    <!-- ============================================================ -->
+    <!-- The one line "Send to…" sends: written in the first person, to a partner -->
+
+    <!-- %1$d is the day of the current period -->
+    <string name="summary_day_of_period">Tag %1$d meiner Periode.</string>
+    <!-- Mid-period, today not yet marked. %1$s is a weekday and date, e.g. "Wednesday 14 April" -->
+    <string name="summary_started">Periode begann am %1$s.</string>
+    <string name="summary_nothing_yet">Noch nichts erfasst.</string>
+    <!-- Every "expected" line says "expected", never "due", and a passed date is "later than
+         expected", never "late": the date is an estimate, and when it misses, the estimate was wrong.
+         Each has a _rough twin, used while there is not enough history yet for her own numbers. -->
+    <!-- Only used for two days or more. %1$s is a weekday and date, e.g. "Wednesday 14 April"; %2$d is the number of days -->
+    <plurals name="summary_expected_in">
+        <item quantity="one">Periode erwartet am %1$s, noch %2$d Tag.</item>
+        <item quantity="other">Periode erwartet am %1$s, noch %2$d Tage.</item>
+    </plurals>
+    <plurals name="summary_expected_in_rough">
+        <item quantity="one">Periode erwartet am %1$s, noch %2$d Tag (grob — noch zu wenig Verlauf).</item>
+        <item quantity="other">Periode erwartet am %1$s, noch %2$d Tage (grob — noch zu wenig Verlauf).</item>
+    </plurals>
+    <string name="summary_expected_tomorrow">Periode wird morgen erwartet.</string>
+    <string name="summary_expected_tomorrow_rough">Periode wird morgen erwartet (grob — noch zu wenig Verlauf).</string>
+    <string name="summary_expected_today">Periode wird heute erwartet.</string>
+    <string name="summary_expected_today_rough">Periode wird heute erwartet (grob — noch zu wenig Verlauf).</string>
+    <!-- %1$d is how many days past the expected date -->
+    <plurals name="summary_later">
+        <item quantity="one">Periode ist %1$d Tag später als erwartet.</item>
+        <item quantity="other">Periode ist %1$d Tage später als erwartet.</item>
+    </plurals>
+    <plurals name="summary_later_rough">
+        <item quantity="one">Periode ist %1$d Tag später als erwartet (grob — noch zu wenig Verlauf).</item>
+        <item quantity="other">Periode ist %1$d Tage später als erwartet (grob — noch zu wenig Verlauf).</item>
+    </plurals>
+
+    <!-- ============================================================ -->
+    <!-- Calendar -->
+
+    <!-- The button back to the today screen -->
+    <string name="calendar_done">Fertig</string>
+    <!-- Spoken for the month title, which jumps back to this month when pressed -->
+    <string name="calendar_this_month">Zu diesem Monat springen</string>
+    <string name="calendar_previous_month">Vorheriger Monat</string>
+    <string name="calendar_next_month">Nächster Monat</string>
+    <!-- Spoken for a day cell: %1$s is the date, then the state words below are appended -->
+    <string name="calendar_day_today">heute</string>
+    <string name="calendar_day_data">Daten erfasst</string>
+    <string name="calendar_day_recorded">Periode erfasst</string>
+    <string name="calendar_day_expected">Periode erwartet</string>
+    <string name="calendar_day_fertile">fruchtbar</string>
+    <string name="calendar_day_ovulation">Eisprung</string>
+    <!-- The key under the month: what each mark means -->
+    <!-- A filled circle: a bleeding day that was recorded -->
+    <string name="calendar_key_data">Daten erfasst</string>
+    <string name="calendar_key_recorded">Periode</string>
+    <!-- An outlined circle: a day the next period is expected -->
+    <string name="calendar_key_expected">Erwartet</string>
+    <string name="calendar_key_fertile">Fruchtbares Fenster</string>
+    <string name="calendar_key_ovulation">Eisprung</string>
+
+    <!-- ============================================================ -->
+    <!-- Day screen -->
+
+    <!-- A toggle; the label says the current state -->
+    <string name="day_bleeding">Blutung</string>
+    <string name="day_not_bleeding">Keine Blutung</string>
+    <!-- How heavy the bleeding is -->
+    <string name="day_intensity_light">Leicht</string>
+    <string name="day_intensity_medium">Mittel</string>
+    <string name="day_intensity_heavy">Stark</string>
+    <!-- Section heading (noun) -->
+    <string name="day_heading_mood">Stimmung</string>
+    <string name="day_heading_symptoms">Symptome</string>
+    <!-- The offered mood words, each a toggle on the day. Short: a word has to fit a chip on a
+         small screen. What is saved is the English word, so a translation here never changes a
+         saved day. -->
+    <string name="day_mood_happy">Fröhlich</string>
+    <string name="day_mood_calm">Ruhig</string>
+    <string name="day_mood_tired">Müde</string>
+    <!-- Low in mood -->
+    <string name="day_mood_low">Bedrückt</string>
+    <string name="day_mood_anxious">Ängstlich</string>
+    <string name="day_mood_irritable">Reizbar</string>
+    <string name="day_mood_energetic">Energiegeladen</string>
+    <!-- The offered symptom words, the same way as the moods -->
+    <string name="day_symptom_cramps">Krämpfe</string>
+    <string name="day_symptom_headache">Kopfschmerzen</string>
+    <string name="day_symptom_backache">Rückenschmerzen</string>
+    <string name="day_symptom_bloating">Blähungen</string>
+    <!-- Sore to the touch, as breasts can be before a period -->
+    <string name="day_symptom_tender">Empfindlich</string>
+    <string name="day_symptom_nausea">Übelkeit</string>
+    <string name="day_symptom_acne">Akne</string>
+    <!-- Food cravings -->
+    <string name="day_symptom_cravings">Gelüste</string>
+    <!-- Restless, unable to settle -->
+    <string name="day_symptom_restless">Unruhig</string>
+    <!-- A toggle: sex on this day -->
+    <string name="day_heading_mucus">Zervixschleim</string>
+    <string name="day_mucus_none">Keiner</string>
+    <string name="day_mucus_eggwhite">Eiweißartig</string>
+    <string name="day_mucus_watery">Wässrig</string>
+    <string name="day_mucus_creamy">Cremig/klebrig</string>
+    <string name="day_heading_ovtest">Ovulationstest</string>
+    <string name="day_test_positive">Positiv</string>
+    <string name="day_test_negative">Negativ</string>
+    <string name="day_intimacy">Intimität</string>
+    <!-- Section heading (noun) -->
+    <string name="day_heading_note">Notiz</string>
+    <!-- Closes the day and goes back -->
+    <string name="day_done">Fertig</string>
+    <!-- After the offered words: add a word of your own -->
+    <string name="day_tag_other">Anderes…</string>
+    <!-- Beside the box where you type your own word (verb) -->
+    <string name="day_tag_add">Hinzufügen</string>
+    <!-- Shown under a note box that has reached its limit -->
+    <string name="day_note_full">Länger kann eine Notiz nicht sein.</string>
+    <!-- Shown under the box for a word of your own that has reached its limit -->
+    <string name="day_tag_full">Länger kann ein Wort nicht sein.</string>
+
+    <!-- ============================================================ -->
+    <!-- Messages after Import history and Back up -->
+    <plurals name="notice_imported">
+        <item quantity="one">%d Periode importiert.</item>
+        <item quantity="other">%d Perioden importiert.</item>
+    </plurals>
+    <plurals name="notice_restored">
+        <item quantity="one">%d Tag wiederhergestellt.</item>
+        <item quantity="other">%d Tage wiederhergestellt.</item>
+    </plurals>
+    <plurals name="notice_backed_up">
+        <item quantity="one">%d Tag gesichert. Die Datei ist Klartext und nicht verschlüsselt.</item>
+        <item quantity="other">%d Tage gesichert. Die Datei ist Klartext und nicht verschlüsselt.</item>
+    </plurals>
+    <string name="notice_unreadable">Diese Datei ist keine Cycle-Sicherung und kein Period-Tracker-Export, daher wurde nichts geändert.</string>
+    <string name="notice_too_large">Diese Datei ist größer als jeder Cycle-Datensatz, daher wurde nichts geändert.</string>
+    <string name="notice_import_failed">Die Datei konnte nicht gelesen werden, daher wurde nichts geändert.</string>
+    <string name="notice_backup_failed">Die Sicherung konnte nicht geschrieben werden, daher wurde keine Datei gespeichert.</string>
+
+    <!-- ============================================================ -->
+    <!-- Day screen, spoken labels -->
+    <string name="day_state_on">an</string>
+    <string name="day_state_off">aus</string>
+
+    <!-- ============================================================ -->
+    <!-- About -->
+
+    <!-- %1$s is the version number -->
+    <string name="about_version">Cycle %1$s</string>
+    <!-- Spoken for the small i that opens About -->
+    <string name="about_label">Über diese App</string>
+    <string name="about_close">Schließen</string>
+    <!-- Opens the donation page -->
+    <string name="about_feed_llamas">Feed the llamas</string>
+    <string name="about_no_browser">Auf diesem Telefon gibt es keinen Browser, um das zu öffnen.</string>
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_back">Zurück</string>
+    <string name="licences_source_head">Quellcode</string>
+    <string name="licences_no_text">%s braucht hier keinen Lizenztext.</string>
+    <string name="licences_licence">Cycle ist freie Software unter der GNU General Public License, Version 3, nur diese. Urheberrecht wander wildwood. Was ihr zugrunde liegt, behält seine eigene Lizenz, unten aufgeführt.</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (vollständiger Text)</string>
+    <string name="licences_full_apache">Apache License 2.0 (vollständiger Text)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (vollständiger Text)</string>
+
+    <string name="about_what">Ein Zyklustracker ganz ohne Berechtigungen. Er erfasst Perioden, Stimmung, Symptome, Zervixschleim, Ovulationstests, Intimität und Notizen, erwartet das, was als Nächstes kommt, und behält alles auf dem Telefon.</string>
+    <string name="about_privacy_heading">Datenschutz</string>
+    <string name="about_privacy_body">Was du hier erfasst, sind Gesundheitsdaten, und einiges davon betrifft dein Sexualleben: Blutungstage und wie stark, Stimmungen, Symptome, Zervixschleim, Ovulationstests, Intimität und deine Notizen.</string>
+    <string name="about_privacy_body_2">Alles davon bleibt auf diesem Telefon und wird nur hier verarbeitet, wenn du etwas tust. Die App hat keine Berechtigungen und keinen Internetzugang, daher wird nichts irgendwohin gesendet und nichts über dich gesammelt. Es gibt keine Werbung, keine Analysen und kein Tracking.</string>
+    <string name="about_privacy_body_3">Eine Sicherung wird nur dort geschrieben, wo du sie speichern willst. Sie ist Klartext, nicht verschlüsselt, und enthält den ganzen Verlauf: Jeder und jede App, die den Speicherort öffnen kann, kann sie lesen. „Senden an…“ übergibt eine Zeile, wann deine nächste Periode erwartet wird, an die App, die du wählst; die erledigt das Senden.</string>
+    <string name="about_privacy_body_4">\"Feed the llamas\" in Über öffnet eine Spenden-Website (square.link) in deinem Browser, und nur wenn du darauf tippst. Die App sendet dorthin nichts; wenn du spendest, wird die Zahlung auf dieser Seite von Square abgewickelt, nicht von dieser App.</string>
+    <string name="about_terms_heading">Bedingungen</string>
+    <string name="about_terms_body">Diese App ist freie Software unter der GNU General Public License, Version 3, nur diese. Sie kommt ohne Gewährleistung: Nutzung auf eigenes Risiko. Die App macht von sich aus keine Sicherung, und Androids eigene Sicherung ist für sie abgeschaltet; ein Telefon, das verloren geht, zurückgesetzt oder gelöscht wird, nimmt den Verlauf also mit, sofern du nicht selbst eine Sicherung gespeichert hast.</string>
+    <string name="about_terms_body_2">Das Löschen der App-Daten oder Deinstallieren entfernt von dir gespeicherte Sicherungsdateien nicht: Lösche sie selbst. Eine Spende über \"Feed the llamas\" ist freiwillig und schaltet nichts frei: Die App ist mit und ohne dieselbe.</string>
+    <string name="about_method_heading">Wie die Daten berechnet werden</string>
+    <string name="about_method_body">Die nächste Periode wird einen Zyklus nach dem ersten Tag der letzten erwartet. Der Zyklus ist der mittlere Wert deiner letzten drei Zyklen, jeweils vom ersten Tag einer Periode bis zum nächsten; bis du zwei Perioden erfasst hast, wird er mit 28 Tagen angenommen.</string>
+    <string name="about_method_body_2">Der Eisprung wird 14 Tage vor die erwartete Periode gelegt, oder auf den Tag nach dem ersten positiven Ovulationstest des Zyklus, falls du einen eingetragen hast. Das fruchtbare Fenster reicht von fünf Tagen vor dem Eisprung bis zwei Tage danach. Das sind Schätzungen, keine Messungen.</string>
+    <string name="about_medical_heading">Kein medizinischer Rat</string>
+    <string name="about_medical_body">Diese App ist eine Hilfe zum Führen von Aufzeichnungen, kein medizinischer Rat. Sie diagnostiziert, behandelt oder ersetzt keine Ärztin, keinen Arzt und keine Apotheke. Ihre Daten sind aus dem Geschätzten, was du erfasst hast. Sie ist kein Verhütungsmittel und kein Fruchtbarkeits- oder Schwangerschaftstest: Verlasse dich nicht darauf, um eine Schwangerschaft zu verhindern oder zu planen. Sprich mit einer Ärztin oder einem Arzt über alles, was dich beunruhigt.</string>
+    <string name="about_open_source_heading">Open Source</string>
+    <string name="about_open_source_body">Cycle ist freie Software, lizenziert unter GPL-3.0-only, und wurde von Grund auf geschrieben. Worauf sie aufbaut und jede Lizenz im Volltext stehen unter Lizenzen.</string>
+    <string name="about_no_browser_address">Kein Browser installiert. Die Adresse ist %1$s.</string>
+    <string name="notice_send_failed">Nichts auf diesem Telefon kann das senden.</string>
+    <string name="first_run_ok">Ich verstehe</string>
+    <!-- shared-about: contact row + privacy section (edit in /opt/projects/shared-about) -->
+    <string name="about_write_to">An %1$s schreiben</string>
+    <string name="about_no_mail_app">Keine E-Mail-App installiert. Die Adresse ist %1$s.</string>
+    <!-- shared-about: what a screen reader says for an About drawer, the heading passed in -->
+    <string name="about_open_drawer">%1$s öffnen</string>
+    <string name="about_close_drawer">%1$s schließen</string>
+    <string name="about_contact_head">Kontakt</string>
+    <string name="about_links_head">Links</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird von wander wildwood gemacht, einem unabhängigen Entwickler: eine Person, kein Unternehmen. Damit ist wander wildwood verantwortlich für alles, was die App selbst verarbeitet, und das ist sehr wenig: Was du eingibst, bleibt auf diesem Telefon, außer du sendest es selbst irgendwohin, und beim Entwickler kommt nichts an.</string>
+    <string name="privacy_contact_title">Kontaktaufnahme</string>
+    <string name="privacy_contact">Schreibe an email@wanderthe.dev, wegen deiner Daten oder wegen allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du verlangen, die über dich gespeicherten Daten einzusehen, sie berichtigen oder löschen zu lassen, ihre Verwendung einzuschränken oder ihr zu widersprechen, eine Kopie mitzunehmen, eine Einwilligung zu widerrufen und dich bei einer Datenschutzaufsichtsbehörde zu beschweren.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App gibt dem Entwickler keine personenbezogenen Daten, daher braucht der Entwickler dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und deinen eigenen Gebrauch.</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die App-Daten in Androids Einstellungen löschst oder die App deinstallierst. Alles, was außerhalb der App gespeichert, geteilt oder synchronisiert wird, bleibt dort, bis es dort entfernt wird.</string>
+    <string name="privacy_home">Wenn Home, der Launcher des Autors, auf dem Telefon ist, folgt die App dessen Dunkelmodus-Schalter. Sie fragt Home nur, ob der Dunkelmodus an ist, und die Antwort bleibt auf dem Telefon.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <string name="privacy_rights_2">Da die App das Gespeicherte nur auf deinem Telefon hält, kannst du das meiste selbst tun: einen Tag in der App bearbeiten oder löschen, mit „Als Klartext sichern“ eine Kopie speichern, die App-Daten in Androids Einstellungen löschen oder die App deinstallieren.</string>
+    <!-- /shared-about -->
+    <string name="settings_dark">Dunkelmodus</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+</resources>
