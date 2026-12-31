@@ -116,9 +116,10 @@
     <!-- ============================================================ -->
     <!-- Day screen -->
 
-    <!-- A toggle; the label says the current state -->
+    <!-- Section heading, and what a screen reader says for the Yes under it -->
     <string name="day_bleeding">Bleeding</string>
-    <string name="day_not_bleeding">Not bleeding</string>
+    <!-- The one word under Bleeding (without saying how heavy) and under Intimacy -->
+    <string name="day_yes">Yes</string>
     <!-- How heavy the bleeding is -->
     <string name="day_intensity_light">Light</string>
     <string name="day_intensity_medium">Medium</string>

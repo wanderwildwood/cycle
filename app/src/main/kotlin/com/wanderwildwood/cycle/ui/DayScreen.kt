@@ -2,11 +2,8 @@ package com.wanderwildwood.cycle.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,23 +13,15 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
+import com.mudita.mmd.components.divider.HorizontalDividerMMD
 import com.mudita.mmd.components.text.TextMMD
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.Lifecycle
@@ -45,20 +34,22 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.wanderwildwood.cycle.R
 import com.wanderwildwood.cycle.data.DayNote
@@ -195,142 +186,100 @@ fun DayScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
-            .imePadding()
-            .padding(horizontal = 16.dp, vertical = 16.dp),
+            .imePadding(),
     ) {
         TextMMD(
             text = day.format(DayHeading),
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().semantics { heading() },
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .semantics { heading() },
         )
-
-        Spacer(Modifier.height(14.dp))
-
+        HorizontalDividerMMD(thickness = 3.dp)
 
         // A paged list, not a scrolling Column: it turns a page on whole rows to a swipe and
-        // stops, with no scrollbar beside it. A screen that coasts was the one screen in
-        // the app that did not behave like the phone it is on.
+        // stops. A screen that coasts was the one screen in the app that did not behave like
+        // the phone it is on.
         PagedColumn(
             modifier = Modifier
                 .weight(1f)
+                .padding(start = 16.dp, end = 8.dp, top = 4.dp)
                 .onSizeChanged { listHeight = it.height },
             state = list,
             showCutRow = true,
         ) {
-            item {
-                // A day that has not happened yet is not yours to record, the same rule the calendar
-                // already applies. You can still write a note against it.
-                Column {
-                    if (day <= today) {
-                        HouseButton(
-                            label = if (isBleeding) stringResource(R.string.day_bleeding) else stringResource(R.string.day_not_bleeding),
-                            on = isBleeding,
-                            onClick = { onSetBleeding(!isBleeding) },
-                            modifier = Modifier.fillMaxWidth().ticked(isBleeding),
-                        )
-
-                        if (isBleeding) {
-                            Spacer(Modifier.height(8.dp))
-                            HouseChoiceRow(
-                                options = INTENSITIES.map { stringResource(it) },
-                                selected = intensity - 1,
-                                onSelect = { onSetIntensity(it + 1) },
-                            )
+            // A day that has not happened yet is not yours to record, the same rule the calendar
+            // already applies. You can still write a note against it.
+            if (day <= today) {
+                item {
+                    val levels = INTENSITIES.mapIndexed { i, word ->
+                        // Choosing how heavy also marks the day as bleeding; the chosen one again
+                        // takes the day off.
+                        val on = isBleeding && intensity == i + 1
+                        Word(stringResource(word), WordKind.Tick, on = on) {
+                            if (on) onSetBleeding(false) else onSetIntensity(i + 1)
                         }
-
-                        Spacer(Modifier.height(18.dp))
                     }
+                    WordGroup(stringResource(R.string.day_bleeding), levels)
                 }
             }
             item {
                 // Heading and words in one row, so a page never ends on a heading alone.
-                Column {
-                    Heading(stringResource(R.string.day_heading_mood))
-                    Tags(
-                        vocabulary = MOODS,
-                        chosen = moods,
-                        onToggle = { tag -> moods = if (tag in moods) moods - tag else moods + tag },
-                        onAdd = { tag -> moods = moods + tag },
-                        typingIn = typingIn,
-                    )
-                }
-            }
-            item {
-                Spacer(Modifier.height(18.dp))
-            }
-            item {
-                Column {
-                    Heading(stringResource(R.string.day_heading_symptoms))
-                    Tags(
-                        vocabulary = SYMPTOMS,
-                        chosen = symptoms,
-                        onToggle = { tag -> symptoms = if (tag in symptoms) symptoms - tag else symptoms + tag },
-                        onAdd = { tag -> symptoms = symptoms + tag },
-                        typingIn = typingIn,
-                    )
-                }
-            }
-            item {
-                Spacer(Modifier.height(18.dp))
-            }
-            if (day <= today) {
-                item {
-                    Column {
-                        Heading(stringResource(R.string.day_heading_mucus))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            HouseButton(
-                                label = stringResource(R.string.day_mucus_none),
-                                on = mucus.isEmpty(),
-                                onClick = { mucus = "" },
-                                modifier = Modifier.semantics { selected = mucus.isEmpty() },
-                            )
-                            MUCUS_VALUES.forEachIndexed { i, value ->
-                                HouseButton(
-                                    label = stringResource(MUCUS_WORDS[i]),
-                                    on = mucus == value,
-                                    onClick = { mucus = value },
-                                    modifier = Modifier.semantics { selected = mucus == value },
-                                )
-                            }
-                        }
-                    }
-                }
-                item { Spacer(Modifier.height(18.dp)) }
-                item {
-                    Column {
-                        Heading(stringResource(R.string.day_heading_ovtest))
-                        // Tapping the chosen one again takes the test off the day.
-                        HouseChoiceRow(
-                            options = listOf(stringResource(R.string.day_test_positive), stringResource(R.string.day_test_negative)),
-                            selected = when (ovTest) { TEST_POSITIVE -> 0; TEST_NEGATIVE -> 1; else -> -1 },
-                            onSelect = { i ->
-                                val value = if (i == 0) TEST_POSITIVE else TEST_NEGATIVE
-                                ovTest = if (ovTest == value) "" else value
-                            },
-                        )
-                    }
-                }
-                item { Spacer(Modifier.height(18.dp)) }
-            }
-            item {
-                HouseButton(
-                    label = stringResource(R.string.day_intimacy),
-                    on = intimacy,
-                    onClick = { intimacy = !intimacy },
-                    modifier = Modifier.fillMaxWidth().ticked(intimacy),
+                Tags(
+                    heading = stringResource(R.string.day_heading_mood),
+                    vocabulary = MOODS,
+                    chosen = moods,
+                    onToggle = { tag -> moods = if (tag in moods) moods - tag else moods + tag },
+                    onAdd = { tag -> moods = moods + tag },
+                    typingIn = typingIn,
                 )
             }
             item {
-                Spacer(Modifier.height(18.dp))
+                Tags(
+                    heading = stringResource(R.string.day_heading_symptoms),
+                    vocabulary = SYMPTOMS,
+                    chosen = symptoms,
+                    onToggle = { tag -> symptoms = if (tag in symptoms) symptoms - tag else symptoms + tag },
+                    onAdd = { tag -> symptoms = symptoms + tag },
+                    typingIn = typingIn,
+                )
+            }
+            if (day <= today) {
+                item {
+                    val none = Word(stringResource(R.string.day_mucus_none), WordKind.OneOf, on = mucus.isEmpty()) {
+                        mucus = ""
+                    }
+                    val kinds = MUCUS_VALUES.mapIndexed { i, value ->
+                        Word(stringResource(MUCUS_WORDS[i]), WordKind.OneOf, on = mucus == value) { mucus = value }
+                    }
+                    WordGroup(stringResource(R.string.day_heading_mucus), listOf(none) + kinds)
+                }
+                item {
+                    // Tapping the chosen one again takes the test off the day.
+                    val results = listOf(
+                        TEST_POSITIVE to R.string.day_test_positive,
+                        TEST_NEGATIVE to R.string.day_test_negative,
+                    ).map { (value, word) ->
+                        Word(stringResource(word), WordKind.OneOf, on = ovTest == value) {
+                            ovTest = if (ovTest == value) "" else value
+                        }
+                    }
+                    WordGroup(stringResource(R.string.day_heading_ovtest), results)
+                }
+            }
+            item {
+                val yes = Word(
+                    label = stringResource(R.string.day_yes),
+                    kind = WordKind.Tick,
+                    on = intimacy,
+                    spoken = stringResource(R.string.day_intimacy),
+                ) { intimacy = !intimacy }
+                WordGroup(stringResource(R.string.day_intimacy), listOf(yes))
             }
             item {
                 Column {
-                    Heading(stringResource(R.string.day_heading_note))
+                    FormHeading(stringResource(R.string.day_heading_note))
                     NoLearning {
                         BasicTextField(
                             value = note,
@@ -342,10 +291,14 @@ fun DayScreen(
                             cursorBrush = SolidColor(Color.Black),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(min = 96.dp)
+                                .heightIn(min = 48.dp)
                                 .keptWhole(typingIn)
-                                .border(1.dp, Color.Black)
-                                .padding(10.dp),
+                                // Written on a line, as on a form.
+                                .drawBehind {
+                                    val y = size.height - 1.dp.toPx() / 2
+                                    drawLine(Color.Black, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
+                                }
+                                .padding(vertical = 10.dp),
                         )
                     }
                     if (noteFull) {
@@ -356,35 +309,13 @@ fun DayScreen(
             }
         }
 
-        // The hand-drawn ▾ that used to sit here, driven off `scroll.canScrollForward`,
-        // is gone, and so is the MMD rail that replaced it: the list pages on a swipe
-        // with no scrollbar, as Messaging does.
-
         HouseButton(
             label = stringResource(R.string.day_done),
             onClick = onBack,
-            modifier = Modifier.fillMaxWidth(),
+            on = true,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         )
     }
-}
-
-/**
- * Says to a screen reader what the fill says to the eye: a word that is on or off for the day is a
- * checkbox, ticked or not. (One of several, like the mucus words, is marked selected instead.)
- */
-private fun Modifier.ticked(on: Boolean): Modifier = semantics {
-    role = Role.Checkbox
-    toggleableState = ToggleableState(on)
-}
-
-@Composable
-private fun Heading(text: String) {
-    TextMMD(
-        text = text,
-        style = MaterialTheme.typography.bodySmall,
-        modifier = Modifier.semantics { heading() },
-    )
-    Spacer(Modifier.height(6.dp))
 }
 
 /**
@@ -398,86 +329,83 @@ private fun Heading(text: String) {
  */
 @Composable
 private fun Tags(
+    heading: String,
     vocabulary: List<String>,
     chosen: Set<String>,
     onToggle: (String) -> Unit,
     onAdd: (String) -> Unit,
     typingIn: MutableState<BringIntoViewRequester?>,
 ) {
-    var adding by remember { mutableStateOf(false) }
-    var typed by remember { mutableStateOf("") }
-    var typedFull by remember { mutableStateOf(false) }
+    var adding by rememberSaveable { mutableStateOf(false) }
+    var typed by rememberSaveable { mutableStateOf("") }
+    var typedFull by rememberSaveable { mutableStateOf(false) }
 
     val ownWords = (chosen - vocabulary.toSet()).sorted()
 
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        vocabulary.forEach { tag ->
-            val label = TAG_WORDS[tag]?.let { stringResource(it) } ?: tag
-            HouseButton(label = label, on = tag in chosen, maxLines = 2, onClick = { onToggle(tag) }, modifier = Modifier.ticked(tag in chosen))
-        }
-        ownWords.forEach { tag ->
-            HouseButton(label = tag, on = true, maxLines = 2, onClick = { onToggle(tag) }, modifier = Modifier.ticked(true))
-        }
-        if (!adding) {
-            HouseButton(label = stringResource(R.string.day_tag_other), onClick = { adding = true })
-        }
+    val offered = vocabulary.map { tag ->
+        val label = TAG_WORDS[tag]?.let { stringResource(it) } ?: tag
+        Word(label, WordKind.Tick, on = tag in chosen) { onToggle(tag) }
+    }
+    val own = ownWords.map { tag -> Word(tag, WordKind.Tick, on = true) { onToggle(tag) } }
+    val other = if (adding) {
+        emptyList()
+    } else {
+        listOf(Word(stringResource(R.string.day_tag_other), WordKind.Press) { adding = true })
     }
 
-    if (adding) {
-        fun commit() {
-            val tag = cleanTag(typed)
-            if (tag.isNotEmpty()) onAdd(tag)
-            typed = ""
-            adding = false
-        }
+    WordGroup(heading, offered + own + other, fixed = offered.size) {
+        if (adding) {
+            fun commit() {
+                val tag = cleanTag(typed)
+                if (tag.isNotEmpty()) onAdd(tag)
+                typed = ""
+                adding = false
+            }
 
-        // The field is where the next press goes, so it opens with the cursor in it and the
-        // keyboard up, and the day screen moves the list until the field, and Add beside it, are
-        // on the page: "Other…" at the foot of a page used to vanish and leave the field below
-        // the fold, with no cursor in it.
-        val field = remember { FocusRequester() }
-        LaunchedEffect(Unit) {
-            withFrameNanos { }
-            field.requestFocus()
-        }
+            // The field is where the next press goes, so it opens with the cursor in it and the
+            // keyboard up, and the day screen moves the list until the field, and Add beside it, are
+            // on the page: "Other…" at the foot of a page used to vanish and leave the field below
+            // the fold, with no cursor in it.
+            val field = remember { FocusRequester() }
+            LaunchedEffect(Unit) {
+                withFrameNanos { }
+                field.requestFocus()
+            }
 
-        Spacer(Modifier.height(8.dp))
-        NoLearning {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                BasicTextField(
-                    value = typed,
-                    onValueChange = {
-                        typedFull = it.length >= MAX_TAG
-                        typed = capped(it, MAX_TAG)
-                    },
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodySmall.copy(color = Color.Black),
-                    cursorBrush = SolidColor(Color.Black),
-                    // Enter commits, so the common case never needs the button beside it.
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { commit() }),
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .focusRequester(field)
-                        .keptWhole(typingIn)
-                        .border(1.dp, Color.Black)
-                        .padding(horizontal = 10.dp, vertical = 10.dp),
-                )
-                HouseButton(label = stringResource(R.string.day_tag_add), onClick = { commit() })
-        }
-        }
-        if (typedFull) {
-            Spacer(Modifier.height(6.dp))
-            TextMMD(text = stringResource(R.string.day_tag_full), style = MaterialTheme.typography.bodySmall)
+            Spacer(Modifier.height(8.dp))
+            NoLearning {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    BasicTextField(
+                        value = typed,
+                        onValueChange = {
+                            typedFull = it.length >= MAX_TAG
+                            typed = capped(it, MAX_TAG)
+                        },
+                        singleLine = true,
+                        textStyle = MaterialTheme.typography.bodySmall.copy(color = Color.Black),
+                        cursorBrush = SolidColor(Color.Black),
+                        // Enter commits, so the common case never needs the button beside it.
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { commit() }),
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .focusRequester(field)
+                            .keptWhole(typingIn)
+                            .border(1.dp, Color.Black)
+                            .padding(horizontal = 10.dp, vertical = 10.dp),
+                    )
+                    HouseButton(label = stringResource(R.string.day_tag_add), onClick = { commit() })
+                }
+            }
+            if (typedFull) {
+                Spacer(Modifier.height(6.dp))
+                TextMMD(text = stringResource(R.string.day_tag_full), style = MaterialTheme.typography.bodySmall)
+            }
         }
     }
 }
